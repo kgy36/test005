@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>내 달력</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <!-- 로그인 / 회원가입 -->
+  <section id="auth-view" class="auth hidden">
+    <form id="auth-form" class="card">
+      <h1>📅 내 달력</h1>
+      <div class="tabs">
+        <button type="button" data-mode="login" class="tab active">로그인</button>
+        <button type="button" data-mode="register" class="tab">회원가입</button>
+      </div>
+      <label>이메일<input name="email" type="email" autocomplete="email" required /></label>
+      <label>비밀번호<input name="password" type="password" autocomplete="current-password" minlength="6" required /></label>
+      <p id="auth-error" class="error"></p>
+      <p id="auth-info" class="info"></p>
+      <button type="submit" class="primary" id="auth-submit">로그인</button>
+    </form>
+  </section>
+
+  <!-- 달력 -->
+  <section id="cal-view" class="hidden">
+    <header class="topbar">
+      <div class="nav">
+        <button id="prev" aria-label="이전 달">‹</button>
+        <h2 id="month-label"></h2>
+        <button id="next" aria-label="다음 달">›</button>
+        <button id="today">오늘</button>
+      </div>
+      <div class="user">
+        <span id="username"></span>
+        <button id="add-btn" class="primary">+ 일정 추가</button>
+        <button id="logout">로그아웃</button>
+      </div>
+    </header>
+    <div class="weekdays">
+      <div class="sun">일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div class="sat">토</div>
+    </div>
+    <div id="grid" class="grid"></div>
+  </section>
+
+  <!-- 일정 입력 모달 -->
+  <div id="event-dialog" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+    <form id="event-form">
+      <h3 id="dialog-title">일정 추가</h3>
+      <label>제목<input name="title" maxlength="100" required /></label>
+      <label>날짜<input name="date" type="date" required /></label>
+      <div class="row">
+        <label>시작<input name="start_time" type="time" /></label>
+        <label>종료<input name="end_time" type="time" /></label>
+      </div>
+      <label>메모<textarea name="memo" rows="3" maxlength="1000"></textarea></label>
+      <div class="colors" id="colors"></div>
+      <p id="event-error" class="error"></p>
+      <div class="actions">
+        <button type="button" id="delete-btn" class="danger">삭제</button>
+        <span class="spacer"></span>
+        <button type="button" id="cancel-btn">취소</button>
+        <button type="submit" class="primary">저장</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/config.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

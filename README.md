@@ -15,8 +15,9 @@
 
 ## 2. 로컬 실행
 ```
-node server.js
+npm run dev
 ```
+(또는 `start.bat` 더블클릭)
 → http://localhost:3000
 
 ## 3. Vercel 배포

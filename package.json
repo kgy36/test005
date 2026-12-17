@@ -4,6 +4,6 @@
   "private": true,
   "description": "Supabase(로그인·DB) + Vercel(배포) 달력",
   "scripts": {
-    "dev": "node server.js"
+    "dev": "node scripts/dev-server.js"
   }
 }

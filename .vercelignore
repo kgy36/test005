@@ -1,0 +1,5 @@
+# 배포에는 public/ 만 필요합니다. 로컬 실행용 파일은 올리지 않습니다.
+scripts/
+supabase/
+start.bat
+.claude/
